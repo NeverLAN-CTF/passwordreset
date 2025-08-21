@@ -1,0 +1,116 @@
+{
+  "uuid": "550e8400-e29b-41d4-a716-446655440003",
+  "version": "1.0.0",
+  "challenge": {
+    "name": "Password Reset Vulnerability",
+    "description": "A blog with a vulnerable password reset system. Exploit the HTTP method vulnerability to reset the admin password and access the flag.",
+    "default_flag": {
+      "value": "flag{Maybe_I_Should_Use_Something_Other_Than_The_Get_Method}",
+      "regex": "flag\\{Maybe_I_Should_Use_Something_Other_Than_The_Get_Method\\}"
+    },
+    "custom_flag": {
+      "allowed_characters": {
+        "lowercase": true,
+        "uppercase": true,
+        "numbers": true,
+        "special_characters": false,
+        "length": {"min": 10, "max": 100}
+      }
+    },
+    "deployment": {
+      "type": "docker-compose",
+      "services": {
+        "web": {
+          "build": ".",
+          "ports": ["80:80"],
+          "environment": {
+            "FLAG": "${FLAG}",
+            "DB_HOST": "mysql",
+            "DB_USER": "${DB_USER}",
+            "DB_PASSWORD": "${DB_PASSWORD}",
+            "DB_NAME": "${DB_NAME}"
+          },
+          "depends_on": ["mysql"],
+          "restart": "unless-stopped"
+        },
+        "mysql": {
+          "image": "mysql:8.0",
+          "environment": {
+            "MYSQL_ROOT_PASSWORD": "${MYSQL_ROOT_PASSWORD}",
+            "MYSQL_DATABASE": "${DB_NAME}",
+            "MYSQL_USER": "${DB_USER}",
+            "MYSQL_PASSWORD": "${DB_PASSWORD}"
+          },
+          "volumes": [
+            "./other/db.sql:/docker-entrypoint-initdb.d/init.sql",
+            "mysql_data:/var/lib/mysql"
+          ],
+          "restart": "unless-stopped"
+        }
+      },
+      "volumes": {
+        "mysql_data": {}
+      },
+      "configurable_variables": {
+        "FLAG": {
+          "description": "The flag value for this challenge instance",
+          "default": "flag{Maybe_I_Should_Use_Something_Other_Than_The_Get_Method}",
+          "required": true,
+          "type": "string"
+        },
+        "DB_USER": {
+          "description": "MySQL database username",
+          "default": "blog",
+          "required": true,
+          "type": "string"
+        },
+        "DB_PASSWORD": {
+          "description": "MySQL database password",
+          "default": "blog_password",
+          "required": true,
+          "type": "string"
+        },
+        "DB_NAME": {
+          "description": "MySQL database name",
+          "default": "blog",
+          "required": true,
+          "type": "string"
+        },
+        "MYSQL_ROOT_PASSWORD": {
+          "description": "MySQL root password",
+          "default": "root_password",
+          "required": true,
+          "type": "string"
+        }
+      },
+      "resource_requirements": {
+        "cpu": 0.5,
+        "memory": "512Mi",
+        "disk": "200Mi"
+      },
+      "health_check": {
+        "url": "http://localhost",
+        "timeout": 30,
+        "interval": 10,
+        "retries": 3
+      }
+    },
+    "author": {
+      "name": "NeverLAN CTF",
+      "email": "info@neverlanctf.org"
+    },
+    "language": "english",
+    "solutions": [
+      "Navigate to the password reset page (reset1.php)",
+      "Enter 'admin' as the username",
+      "Answer the security questions correctly to get passed=true",
+      "Set url param for reset3.php to reset3.php?passed=true&username=admin",
+      "Set a new password for the admin account",
+      "Login with the new password",
+      "Access the admin-only post containing the flag"
+    ]
+  },
+  "tags": ["web", "password-reset", "http", "beginner"],
+  "createdAt": "2024-01-01T00:00:00Z",
+  "lastUpdatedAt": "2024-01-01T00:00:00Z"
+}

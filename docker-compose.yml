@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      - FLAG=${FLAG:-flag{Maybe_I_Should_Use_Something_Other_Than_The_Get_Method}}
+      - DB_HOST=mysql
+      - DB_USER=${DB_USER:-blog}
+      - DB_PASSWORD=${DB_PASSWORD:-blog_password}
+      - DB_NAME=${DB_NAME:-blog}
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    container_name: password-reset-web
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-root_password}
+      - MYSQL_DATABASE=${DB_NAME:-blog}
+      - MYSQL_USER=${DB_USER:-blog}
+      - MYSQL_PASSWORD=${DB_PASSWORD:-blog_password}
+    volumes:
+      - ./other/db.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    container_name: password-reset-mysql
+
+volumes:
+  mysql_data:
