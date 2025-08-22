@@ -1,0 +1,45 @@
+/* TEAM */
+    Developer: NeverLAN CTF Team
+    Contact: info@neverlanctf.org
+    From: United States
+
+/* SITE */
+    Last update: 2025/08/18
+    Language: English
+    Doctype: HTML5
+    IDE: Various
+    Standards: HTML5, CSS3, PHP, MySQL
+    Components: Docker, Apache, MySQL
+    Software: Visual Studio Code, Docker Desktop
+
+/* CREDITS */
+    Original Challenge: Zane Durkin
+        - Original password reset vulnerability concept
+        - Educational web security challenge design
+    
+    Challenge Modernization: NeverLAN CTF Team
+        - Updated to standardized challenge structure
+        - Added dynamic flag support
+        - Improved documentation and deployment
+
+    Y2K Theme: CodePen Community
+        - Original Y2K website theme from kairh00
+        - Adapted for educational CTF challenge use
+        - src: https://codepen.io/kairh00/pen/raOwXGW
+    
+    Containerization: Docker Community
+        - NeverLAN CTF Base image
+        - MySQL integration and configuration
+        - Standardized deployment practices
+
+/* THANKS */
+    Thanks to the cybersecurity community for providing
+    real-world examples of password reset vulnerabilities
+    that help educate the next generation of security professionals.
+
+/* NOTE */
+    This is an educational CTF challenge designed to teach
+    web security concepts in a safe, controlled environment.
+    All vulnerabilities are intentional and educational.
+    The challenge demonstrates common password reset security flaws
+    including HTTP method vulnerabilities and information disclosure.

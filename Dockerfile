@@ -1,26 +1,21 @@
-FROM neverlanctf/base:4th-year
+FROM php:8.2-apache
 
-MAINTAINER Preston Pace <preston@neverlanctf.org>
+# Install MySQL extension for PHP and MySQL client
+RUN docker-php-ext-install mysqli && \
+    apt-get update && \
+    apt-get install -y default-mysql-client && \
+    rm -rf /var/lib/apt/lists/*
 
+# Add metadata
+LABEL maintainer="Preston Pace <preston@neverlanctf.org>"
+LABEL description="Password Reset CTF Challenge"
+LABEL version="1.0.0"
+
+# Copy web files
 COPY web/ /var/www/html/
-# copy db file
-COPY other/ /tmp/
-# create mysql password for root and set to /tmp/pass_root file
-RUN \
-    export MYSQL_PASS=$(openssl rand -hex 100) && \
-    echo $MYSQL_PASS > /tmp/pass_root && \
-    export MYSQL_PASS=$(openssl rand -hex 100) && \
-    echo $MYSQL_PASS > /tmp/pass_web && \
-    unset MYSQL_PASS
 
-# set up php file with password
-RUN sed -i 's/<password_web>/'$(cat /tmp/pass_web)'/g' /var/www/html/db.php
-# finally edit db.sql file with passwords
-RUN \
-    sed -i 's/<password_web>/'$(cat /tmp/pass_web)'/g' /tmp/db.sql && \
-    sed -i 's/<password_root>/'$(cat /tmp/pass_root)'/g' /tmp/db.sql
+# Expose port 80
+EXPOSE 80
 
-# this file will be needed for updating 
-COPY entrypoint.sh /etc/entrypoint.sh
-## setup database
-CMD /etc/entrypoint.sh
+# Start Apache
+CMD ["apache2-foreground"]
